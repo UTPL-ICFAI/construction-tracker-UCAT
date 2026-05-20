@@ -1,0 +1,33 @@
+.project-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.project-location,
+.project-pm {
+  color: var(--text-secondary);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.open-btn {
+  margin-top: 8px;
+  background: var(--yellow-primary);
+  color: var(--text-primary);
+  padding: 10px 12px;
+}
+
+.open-btn:hover { background: var(--yellow-dark); }

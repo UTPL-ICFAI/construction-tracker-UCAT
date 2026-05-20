@@ -1,0 +1,14 @@
+.status-badge {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.status-badge.green { background: rgba(34,197,94,0.15); color: var(--success); }
+.status-badge.yellow { background: rgba(245,197,24,0.2); color: var(--yellow-dark); }
+.status-badge.red { background: rgba(239,68,68,0.15); color: var(--danger); }
+.status-badge.orange { background: rgba(245,158,11,0.15); color: var(--warning); }
+.status-badge.grey { background: rgba(156,163,175,0.2); color: var(--text-muted); }

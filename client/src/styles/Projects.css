@@ -1,0 +1,26 @@
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.form-grid textarea {
+  grid-column: span 2;
+  min-height: 90px;
+}
+
+.engineer-list {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.engineer-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--off-white);
+  padding: 8px;
+  border-radius: var(--radius-sm);
+}

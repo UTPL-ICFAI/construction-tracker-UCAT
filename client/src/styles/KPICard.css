@@ -1,0 +1,36 @@
+.kpi-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 16px;
+  display: flex;
+  gap: 12px;
+  border-left: 4px solid var(--yellow-primary);
+  align-items: center;
+}
+
+.kpi-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+}
+
+.kpi-label {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.kpi-value {
+  font-family: 'Sora', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.kpi-subtext {
+  color: var(--text-muted);
+  font-size: 12px;
+}

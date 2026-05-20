@@ -1,0 +1,140 @@
+.login-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.login-left {
+  width: 55%;
+  background: #1A1A1A;
+  color: #FFFFFF;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.login-illustration {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.login-left-text {
+  position: absolute;
+  bottom: 40px;
+  left: 60px;
+}
+
+.login-left-text h1 {
+  font-size: 52px;
+  font-family: 'Sora', sans-serif;
+  font-weight: 900;
+}
+
+.login-left-text .subtitle {
+  color: #F5C518;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.login-left-text .tagline {
+  color: #9CA3AF;
+  font-size: 13px;
+}
+
+.login-right {
+  width: 45%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.login-form {
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+}
+
+.login-form h2 {
+  font-size: 28px;
+  color: #1A1A1A;
+  margin-top: 12px;
+}
+
+.login-subtext {
+  color: #6B7280;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.login-form label {
+  display: block;
+  text-align: left;
+  font-weight: 600;
+  color: #1A1A1A;
+  margin-bottom: 6px;
+  margin-top: 16px;
+}
+
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 42px;
+}
+
+.toggle-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: #6B7280;
+}
+
+.login-btn {
+  width: 100%;
+  background: #F5C518;
+  color: #1A1A1A;
+  font-weight: 700;
+  padding: 14px;
+  border-radius: 8px;
+  font-size: 15px;
+  margin-top: 24px;
+}
+
+.login-btn:hover {
+  background: #D4A017;
+}
+
+.form-error {
+  color: #EF4444;
+  font-size: 12px;
+  margin-top: 8px;
+  text-align: left;
+}
+
+.login-footer {
+  color: #9CA3AF;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 24px;
+}
+
+@media (max-width: 900px) {
+  .login-container {
+    flex-direction: column;
+  }
+  .login-left,
+  .login-right {
+    width: 100%;
+  }
+  .login-left-text {
+    position: static;
+    margin-top: 20px;
+  }
+}

@@ -1,0 +1,22 @@
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 200px 200px;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.actions button {
+  background: transparent;
+  margin-right: 6px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.primary {
+  background: var(--yellow-primary);
+  padding: 10px 16px;
+}

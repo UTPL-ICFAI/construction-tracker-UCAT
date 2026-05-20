@@ -1,0 +1,54 @@
+.notification-dropdown {
+  width: 360px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 12px;
+}
+
+.notification-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+.notification-header button {
+  background: transparent;
+  color: var(--yellow-dark);
+}
+
+.notification-list {
+  max-height: 420px;
+  overflow: auto;
+}
+
+.notification-item {
+  padding: 10px;
+  border-left: 3px solid transparent;
+  margin-bottom: 6px;
+}
+
+.notification-item.unread {
+  border-left-color: var(--yellow-primary);
+  background: var(--yellow-light);
+}
+
+.notification-item .title {
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.notification-item .message {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.notification-item .time {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  cursor: pointer;
+}

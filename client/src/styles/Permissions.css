@@ -1,0 +1,43 @@
+.perm-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 16px;
+}
+
+.user-list {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 10px;
+  max-height: 520px;
+  overflow: auto;
+}
+
+.user-item {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.user-item.active {
+  background: var(--yellow-light);
+}
+
+.perm-table {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow);
+  padding: 16px;
+}
+
+.perm-table table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 12px;
+}
+
+.perm-table th,
+.perm-table td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px;
+}
