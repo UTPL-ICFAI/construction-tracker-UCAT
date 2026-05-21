@@ -44,12 +44,14 @@ function PMProjectDetail() {
     targetValue: '',
     ratePerUnit: '',
     dueDate: '',
-    dueDate: '',
-    notes: ''
+    notes: '',
+    budgetPlanId: ''
   });
   const [budgetPlans, setBudgetPlans] = useState([]);
   const [budgetModal, setBudgetModal] = useState(false);
   const [budgetForm, setBudgetForm] = useState({ amount: '', description: '', date: '' });
+  const [previewFile, setPreviewFile] = useState(null);
+  const [previewModal, setPreviewModal] = useState(false);
 
   useEffect(() => {
     apiCall(() => api.get(`/projects/${projectId}`), setLoading, setError).then((res) => {
@@ -117,11 +119,26 @@ function PMProjectDetail() {
       setError('Please fill all required fields');
       return;
     }
+
+    if (taskForm.budgetPlanId) {
+      const plan = budgetPlans.find((p) => p.id === taskForm.budgetPlanId);
+      if (plan) {
+        const utilized = tasks
+          .filter((t) => t.budgetPlanId === plan.id)
+          .reduce((sum, t) => sum + (t.completedValue * t.ratePerUnit), 0);
+        const newCost = parseFloat(taskForm.targetValue || 0) * parseFloat(taskForm.ratePerUnit || 0);
+        if (utilized + newCost > plan.amount) {
+          setError('Budget plan exceeded. Please create a new plan or select another plan.');
+          return;
+        }
+      }
+    }
+
     const payload = { ...taskForm, projectId };
     const res = await apiCall(() => api.post('/tasks', payload), setLoading, setError);
     if (res?.success) {
       setTaskModal(false);
-      setTaskForm({ title: '', description: '', assignedToId: '', unit: '', targetValue: '', ratePerUnit: '', dueDate: '', notes: '' });
+      setTaskForm({ title: '', description: '', assignedToId: '', unit: '', targetValue: '', ratePerUnit: '', dueDate: '', notes: '', budgetPlanId: '' });
       const updated = await api.get('/tasks', { params: { projectId } });
       setTasks(updated.data.data.tasks || []);
     }
@@ -133,7 +150,7 @@ function PMProjectDetail() {
       setError('Please fill amount, date, and description');
       return;
     }
-    const payload = { ...budgetForm, projectId, date: `${budgetForm.date}-01` };
+    const payload = { ...budgetForm, projectId, date: budgetForm.date };
     const res = await apiCall(() => api.post('/budget', payload), setLoading, setError);
     if (res?.success) {
       setBudgetModal(false);
@@ -233,6 +250,16 @@ function PMProjectDetail() {
             columns={[
               { key: 'date', label: 'Month Planned', render: (row) => new Date(row.date).toLocaleDateString(undefined, { year: 'numeric', month: 'short' }) },
               { key: 'amount', label: 'Amount (Cr)', render: (row) => `${row.amount} Cr` },
+              { 
+                key: 'utilized', 
+                label: 'Utilized (Cr)', 
+                render: (row) => {
+                  const utilized = tasks
+                    .filter(t => t.budgetPlanId === row.id)
+                    .reduce((sum, t) => sum + (t.completedValue * t.ratePerUnit), 0);
+                  return `${utilized.toFixed(2)} Cr`;
+                }
+              },
               { key: 'description', label: 'Description' }
             ]}
             data={budgetPlans}
@@ -281,7 +308,15 @@ function PMProjectDetail() {
       {tab === 'Documents' && (
         <DataTable
           columns={[
-            { key: 'fileName', label: 'File Name', render: (row) => <a href={row.fileUrl} target="_blank" rel="noreferrer">{row.fileName}</a> },
+            { 
+              key: 'fileName', 
+              label: 'File Name', 
+              render: (row) => (
+                <div style={{ cursor: 'pointer', color: 'var(--primary)', textDecoration: 'underline' }} onClick={() => { setPreviewFile({ url: row.fileUrl, name: row.fileName, type: 'doc' }); setPreviewModal(true); }}>
+                  {row.fileName}
+                </div>
+              )
+            },
             { key: 'category', label: 'Category' },
             { key: 'uploadedAt', label: 'Date', render: (row) => new Date(row.uploadedAt).toLocaleString() }
           ]}
@@ -293,7 +328,7 @@ function PMProjectDetail() {
       {tab === 'Images' && (
         <div className="image-grid">
           {images.map((img) => (
-            <div key={img.id} className="image-card">
+            <div key={img.id} className="image-card" onClick={() => { setPreviewFile({ url: img.imageUrl, name: img.caption || 'Site Image', type: 'image' }); setPreviewModal(true); }} style={{ cursor: 'pointer' }}>
               <img src={img.imageUrl} alt={img.caption || 'Site'} />
               <div className="image-meta">
                 <div>{img.uploadedBy?.name}</div>
@@ -321,6 +356,12 @@ function PMProjectDetail() {
               <option key={m.id} value={m.userId}>{m.user?.name} ({m.shift})</option>
             ))}
           </select>
+          <select value={taskForm.budgetPlanId} onChange={(e) => setTaskForm({ ...taskForm, budgetPlanId: e.target.value })}>
+            <option value="">Select Budget Plan (Optional)</option>
+            {budgetPlans.map((bp) => (
+              <option key={bp.id} value={bp.id}>{new Date(bp.date).toLocaleDateString(undefined, { year: 'numeric', month: 'short' })} - {bp.amount} Cr</option>
+            ))}
+          </select>
           <input placeholder="Unit" value={taskForm.unit} onChange={(e) => setTaskForm({ ...taskForm, unit: e.target.value })} />
           <input type="number" placeholder="Target Value" value={taskForm.targetValue} onChange={(e) => setTaskForm({ ...taskForm, targetValue: e.target.value })} />
           <input type="number" placeholder="Rate Per Unit (Cr)" value={taskForm.ratePerUnit} onChange={(e) => setTaskForm({ ...taskForm, ratePerUnit: e.target.value })} />
@@ -343,9 +384,32 @@ function PMProjectDetail() {
         {error && <div className="error-text" style={{ marginBottom: 12 }}>{error}</div>}
         <div className="form-grid">
           <input type="number" placeholder="Amount (Cr)" value={budgetForm.amount} onChange={(e) => setBudgetForm({ ...budgetForm, amount: e.target.value })} />
-          <input type="month" value={budgetForm.date} onChange={(e) => setBudgetForm({ ...budgetForm, date: e.target.value })} />
+          <input type="date" value={budgetForm.date} min={new Date().toISOString().slice(0, 10)} onChange={(e) => setBudgetForm({ ...budgetForm, date: e.target.value })} />
           <textarea placeholder="Description (Required)" value={budgetForm.description} onChange={(e) => setBudgetForm({ ...budgetForm, description: e.target.value })} style={{ gridColumn: 'span 2' }} />
         </div>
+      </Modal>
+
+      <Modal
+        isOpen={previewModal}
+        onClose={() => { setPreviewModal(false); setPreviewFile(null); }}
+        title={previewFile?.name || 'Preview'}
+        footer={
+          previewFile && (
+            <a href={previewFile.url} download={previewFile.name} target="_blank" rel="noreferrer" className="button primary" style={{ textDecoration: 'none' }}>
+              Download
+            </a>
+          )
+        }
+      >
+        {previewFile && (
+          <div style={{ width: '100%', height: '60vh', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
+            {previewFile.type === 'image' ? (
+              <img src={previewFile.url} alt={previewFile.name} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+            ) : (
+              <iframe src={previewFile.url} title={previewFile.name} style={{ width: '100%', height: '100%', border: 'none' }} />
+            )}
+          </div>
+        )}
       </Modal>
     </DashboardLayout>
   );

@@ -102,12 +102,14 @@ model Task {
   status         TaskStatus @default(PENDING)
   carryForward   Boolean    @default(false)
   notes          String?
+  budgetPlanId   String?
   createdAt      DateTime   @default(now())
   updatedAt      DateTime   @updatedAt
 
   project    Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
   assignedTo User         @relation("AssignedTo", fields: [assignedToId], references: [id])
   createdBy  User         @relation("CreatedBy", fields: [createdById], references: [id])
+  budgetPlan BudgetEntry? @relation("TaskBudgetPlan", fields: [budgetPlanId], references: [id])
   taskUpdates TaskUpdate[]
 }
 
@@ -141,6 +143,7 @@ model BudgetEntry {
   enteredBy   String
 
   project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  tasks   Task[]  @relation("TaskBudgetPlan")
 }
 
 enum BudgetType {

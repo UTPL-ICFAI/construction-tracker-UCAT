@@ -27,6 +27,7 @@ function DashboardLayout({ title, children }) {
       { label: 'Overview', to: '/director/overview' },
       { label: 'Issues',   to: '/director/issues' },
       { label: 'Images',   to: '/director/images' },
+      { label: 'Documents',to: '/director/documents' },
     ],
     PROJECT_MANAGER: [
       { label: 'My Projects', to: '/pm/projects' },

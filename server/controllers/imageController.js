@@ -28,7 +28,7 @@ async function uploadImages(req, res) {
 
     const records = [];
     for (const file of req.files) {
-      const fileUrl = `${process.env.CLIENT_URL || 'http://localhost:3000'}/uploads/${file.filename}`;
+      const fileUrl = `${process.env.SERVER_URL || `http://localhost:${process.env.PORT || 5000}`}/uploads/${file.filename}`;
       const image = await prisma.siteImage.create({
         data: {
           projectId,

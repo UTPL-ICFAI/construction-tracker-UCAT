@@ -10,6 +10,7 @@ import SuperAdminPermissions from './pages/super-admin/Permissions';
 import DirectorOverview from './pages/director/Overview';
 import DirectorIssues from './pages/director/Issues';
 import DirectorImages from './pages/director/Images';
+import DirectorDocuments from './pages/director/Documents';
 import PMProjects from './pages/project-manager/Projects';
 import PMProjectDetail from './pages/project-manager/ProjectDetail';
 import SEProjects from './pages/site-engineer/Projects';
@@ -122,6 +123,14 @@ function App() {
         element={
           <ProtectedRoute roles={['DIRECTOR']}>
             <DirectorImages />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/director/documents"
+        element={
+          <ProtectedRoute roles={['DIRECTOR']}>
+            <DirectorDocuments />
           </ProtectedRoute>
         }
       />

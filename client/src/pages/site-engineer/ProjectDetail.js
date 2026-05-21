@@ -107,6 +107,8 @@ function SEProjectDetail() {
     await api.post('/documents', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
     const res = await api.get('/documents', { params: { projectId } });
     setDocs(res.data.data.documents || []);
+    setDocFiles([]);
+    window.dispatchEvent(new CustomEvent('ucat-toast', { detail: { type: 'success', message: 'Document uploaded successfully! 🎉' } }));
   };
 
   const uploadImages = async () => {
@@ -117,6 +119,8 @@ function SEProjectDetail() {
     imageFiles.forEach((file) => formData.append('files', file));
     await api.post('/images', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
     setCaption('');
+    setImageFiles([]);
+    window.dispatchEvent(new CustomEvent('ucat-toast', { detail: { type: 'success', message: 'Images uploaded successfully! 🎉' } }));
   };
 
   const submitIssue = async () => {

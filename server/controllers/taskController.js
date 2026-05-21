@@ -40,7 +40,8 @@ async function createTask(req, res) {
       targetValue,
       ratePerUnit,
       dueDate,
-      notes
+      notes,
+      budgetPlanId
     } = req.body;
 
     if (!projectId || !assignedToId || !title || !unit || !targetValue || !ratePerUnit || !dueDate) {
@@ -64,6 +65,7 @@ async function createTask(req, res) {
         ratePerUnit: parseFloat(ratePerUnit),
         dueDate: new Date(dueDate),
         notes,
+        budgetPlanId: budgetPlanId ? budgetPlanId : null,
         status: 'PENDING'
       }
     });

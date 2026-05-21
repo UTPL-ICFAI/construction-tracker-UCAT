@@ -27,7 +27,7 @@ async function uploadDocument(req, res) {
       return res.status(400).json({ success: false, error: 'Validation failed' });
     }
 
-    const fileUrl = `${process.env.CLIENT_URL || 'http://localhost:3000'}/uploads/${req.file.filename}`;
+    const fileUrl = `${process.env.SERVER_URL || `http://localhost:${process.env.PORT || 5000}`}/uploads/${req.file.filename}`;
 
     const document = await prisma.document.create({
       data: {
