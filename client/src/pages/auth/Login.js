@@ -1,13 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaHardHat, FaEye, FaEyeSlash } from 'react-icons/fa';
+import { FaHardHat, FaEye, FaEyeSlash, FaBuilding, FaUsers, FaShieldAlt } from 'react-icons/fa';
 import api from '../../api/axiosInstance';
 import { useAuth } from '../../context/AuthContext';
 import '../../styles/Login.css';
 
 function Login() {
-  const { dispatch } = useAuth();
-  const { user } = useAuth();
+  const { dispatch, user } = useAuth();
   const navigate = useNavigate();
   const [userId, setUserId] = useState('');
   const [password, setPassword] = useState('');
@@ -56,18 +55,58 @@ function Login() {
   return (
     <div className="login-container">
       <div className="login-left">
-        <div className="login-illustration">
-          <svg width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="20" y="30" width="30" height="200" fill="#FFFFFF" opacity="0.3" />
-            <rect x="50" y="30" width="8" height="200" fill="#FFFFFF" opacity="0.6" />
-            <rect x="58" y="40" width="170" height="8" fill="#FFFFFF" opacity="0.6" />
-            <rect x="220" y="40" width="8" height="140" fill="#FFFFFF" opacity="0.6" />
-            <rect x="200" y="180" width="45" height="8" fill="#FFFFFF" opacity="0.6" />
-            <circle cx="220" cy="200" r="10" fill="#F5C518" />
-            <rect x="205" y="210" width="30" height="40" rx="6" fill="#F5C518" />
-            <rect x="210" y="200" width="20" height="10" rx="4" fill="#FFFFFF" opacity="0.8" />
-          </svg>
+        <img src="/images/construction-bg.png" alt="Construction Site" className="bg-image" />
+        <div className="day-night-overlay"></div>
+        
+        {/* Animated CSS Crane */}
+        <div className="css-crane">
+          <div className="crane-base"></div>
+          <div className="crane-arm">
+            <div className="crane-line">
+              <div className="crane-hook"></div>
+            </div>
+          </div>
         </div>
+
+        {/* Animated Workers */}
+        <div className="css-worker worker-1"></div>
+        <div className="css-worker worker-2"></div>
+        <div className="css-worker worker-3"></div>
+
+        {/* Floating UI Overlays */}
+        <div className="floating-widget widget-1">
+          <div className="widget-icon">
+            <FaBuilding color="#F5C518" size={20} />
+          </div>
+          <div className="widget-content">
+            <div className="widget-title">Site Progress</div>
+            <div className="widget-value">78%</div>
+            <div className="widget-status"><span className="dot"></span> On Track</div>
+          </div>
+        </div>
+
+        <div className="floating-widget widget-2">
+          <div className="widget-icon">
+            <FaUsers color="#F5C518" size={20} />
+          </div>
+          <div className="widget-content">
+            <div className="widget-title">Workers On Site</div>
+            <div className="widget-value">42</div>
+            <div className="widget-status"><span className="dot"></span> Active</div>
+          </div>
+        </div>
+
+        <div className="floating-widget widget-3">
+          <div className="widget-icon">
+            <FaShieldAlt color="#F5C518" size={20} />
+          </div>
+          <div className="widget-content">
+            <div className="widget-title">Safety Status</div>
+            <div className="widget-value">100%</div>
+            <div className="widget-status"><span className="dot"></span> Secure</div>
+          </div>
+        </div>
+
         <div className="login-left-text">
           <h1>UCAT</h1>
           <p className="subtitle">Construction Analysis Tracker</p>
@@ -78,31 +117,35 @@ function Login() {
       <div className="login-right">
         <div className="login-form">
           <div className="hardhat-icon">
-            <FaHardHat size={48} color="#F5C518" />
+            <FaHardHat size={64} color="#F5C518" />
           </div>
           <h2>Welcome back</h2>
           <p className="login-subtext">Sign in to your UCAT account</p>
 
           <form onSubmit={handleSubmit}>
-            <label>User ID</label>
-            <input
-              type="text"
-              placeholder="Enter your user ID"
-              value={userId}
-              onChange={(e) => setUserId(e.target.value)}
-            />
-
-            <label>Password</label>
-            <div className="password-field">
+            <div className="input-group">
+              <label>User ID</label>
               <input
-                type={showPassword ? 'text' : 'password'}
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                type="text"
+                placeholder="Enter your user ID"
+                value={userId}
+                onChange={(e) => setUserId(e.target.value)}
               />
-              <button type="button" className="toggle-btn" onClick={() => setShowPassword(!showPassword)}>
-                {showPassword ? <FaEyeSlash /> : <FaEye />}
-              </button>
+            </div>
+
+            <div className="input-group">
+              <label>Password</label>
+              <div className="password-field">
+                <input
+                  type={showPassword ? 'text' : 'password'}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <button type="button" className="toggle-btn" onClick={() => setShowPassword(!showPassword)}>
+                  {showPassword ? <FaEyeSlash /> : <FaEye />}
+                </button>
+              </div>
             </div>
 
             {error && <div className="form-error">{error}</div>}

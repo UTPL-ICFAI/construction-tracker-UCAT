@@ -1,168 +1,508 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: #0A0A0A;
+}
+
 .login-container {
   display: flex;
   min-height: 100vh;
+  width: 100vw;
+  overflow: hidden;
 }
 
+/* LEFT SIDE - 3D BACKGROUND & ANIMATIONS */
 .login-left {
-  width: 55%;
-  background: #1A1A1A;
-  color: #FFFFFF;
-  padding: 60px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  flex: 1.1;
   position: relative;
+  overflow: hidden;
+  background-color: #050505;
 }
 
-.login-illustration {
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* Day to Night Animation Overlay */
+.day-night-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.7) 0%, rgba(2, 6, 23, 0.4) 50%, rgba(0, 0, 0, 0.8) 100%);
+  animation: dayNightCycle 20s infinite alternate cubic-bezier(0.45, 0, 0.55, 1);
+  pointer-events: none;
+}
+
+@keyframes dayNightCycle {
+  0% {
+    /* Day */
+    background: linear-gradient(180deg, rgba(255, 235, 150, 0.1) 0%, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.5) 100%);
+  }
+
+  100% {
+    /* Night */
+    background: linear-gradient(180deg, rgba(2, 6, 23, 0.8) 0%, rgba(2, 6, 23, 0.6) 50%, rgba(0, 0, 0, 0.9) 100%);
+  }
+}
+
+/* CSS Crane Animation */
+.css-crane {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  z-index: 3;
+  transform: scale(0.55);
+  opacity: 0.85;
+}
+
+.crane-base {
+  width: 8px;
+  height: 120px;
+  background-color: #F5C518;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-right: 2px solid rgba(0, 0, 0, 0.4);
+}
+
+.crane-arm {
+  position: absolute;
+  bottom: 110px;
+  left: -46px;
+  width: 300px;
+  height: 8px;
+  background: repeating-linear-gradient(90deg,
+      #F5C518,
+      #F5C518 4px,
+      rgba(0, 0, 0, 0.8) 4px,
+      rgba(0, 0, 0, 0.8) 6px);
+  transform-origin: 50px 50%;
+  animation: craneSwing 15s ease-in-out infinite alternate;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.5);
+}
+
+.crane-arm::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 25px;
+  height: 100px;
+  background-color: #222;
+  border-radius: 2px;
+}
+
+.crane-line {
+  position: absolute;
+  top: 6px;
+  right: 20px;
+  width: 2px;
+  background-color: #AAA;
+  animation: craneDrop 6s ease-in-out infinite alternate;
+}
+
+.crane-hook {
+  position: absolute;
+  bottom: -15px;
+  left: -9px;
+  width: 20px;
+  height: 15px;
+  background-color: #444;
+  border-radius: 2px;
+}
+
+@keyframes craneSwing {
+  0% {
+    transform: rotate(-15deg);
+  }
+
+  100% {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes craneDrop {
+  0% {
+    height: 100px;
+  }
+
+  100% {
+    height: 180px;
+  }
+}
+
+/* Floating UI Overlays */
+.floating-widget {
+  position: absolute;
+  z-index: 4;
+  background: rgba(15, 15, 15, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 16px;
   display: flex;
-  justify-content: center;
-  margin-bottom: 40px;
+  align-items: center;
+  gap: 16px;
+  color: white;
+  min-width: 200px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  animation: floatWidget 6s ease-in-out infinite;
 }
 
+.widget-1 {
+  top: 15%;
+  left: 8%;
+  animation-delay: 0s;
+}
+
+.widget-2 {
+  top: 35%;
+  left: 18%;
+  animation-delay: 2s;
+}
+
+.widget-3 {
+  top: 55%;
+  left: 8%;
+  animation-delay: 4s;
+}
+
+/* CSS Workers */
+.css-worker {
+  position: absolute;
+  width: 6px;
+  height: 12px;
+  background-color: #F97316;
+  /* Orange high-vis vest */
+  border-radius: 2px;
+  z-index: 3;
+}
+
+.css-worker::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 1px;
+  width: 4px;
+  height: 4px;
+  background-color: #F5C518;
+  /* Yellow hardhat */
+  border-radius: 50%;
+}
+
+.worker-1 {
+  top: 40%;
+  left: 45%;
+  animation: walkWorker1 8s linear infinite alternate;
+}
+
+.worker-2 {
+  top: 50%;
+  left: 52%;
+  animation: walkWorker2 12s linear infinite alternate;
+}
+
+.worker-3 {
+  top: 58%;
+  left: 42%;
+  animation: walkWorker3 10s linear infinite alternate;
+}
+
+@keyframes walkWorker1 {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(30px);
+  }
+}
+
+@keyframes walkWorker2 {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-40px);
+  }
+}
+
+@keyframes walkWorker3 {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(25px);
+  }
+}
+
+.widget-icon {
+  background: rgba(245, 197, 24, 0.15);
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(245, 197, 24, 0.3);
+}
+
+.widget-title {
+  font-size: 12px;
+  color: #9CA3AF;
+  margin-bottom: 4px;
+}
+
+.widget-value {
+  font-size: 24px;
+  font-weight: 700;
+  font-family: 'Sora', sans-serif;
+  margin-bottom: 4px;
+}
+
+.widget-status {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #A7F3D0;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background-color: #10B981;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #10B981;
+}
+
+@keyframes floatWidget {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Bottom Left Text Over Image */
 .login-left-text {
   position: absolute;
   bottom: 40px;
-  left: 60px;
+  left: 50px;
+  z-index: 5;
+  animation: fadeInLeft 1s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
 }
 
 .login-left-text h1 {
-  font-size: 52px;
+  font-size: 64px;
   font-family: 'Sora', sans-serif;
   font-weight: 900;
+  color: #FFFFFF;
+  margin: 0 0 4px 0;
+  letter-spacing: -1px;
 }
 
 .login-left-text .subtitle {
   color: #F5C518;
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
+  margin: 0 0 8px 0;
 }
 
 .login-left-text .tagline {
-  color: #9CA3AF;
-  font-size: 13px;
+  color: #D1D5DB;
+  font-size: 14px;
+  margin: 0;
 }
 
+/* RIGHT SIDE - LOGIN FORM */
 .login-right {
-  width: 45%;
+  flex: 0.9;
   background: #FFFFFF;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 40px;
+  animation: fadeInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .login-form {
   width: 100%;
-  max-width: 380px;
+  max-width: 400px;
   text-align: center;
 }
 
+.hardhat-icon {
+  margin-bottom: 24px;
+}
+
 .login-form h2 {
-  font-size: 28px;
-  color: #1A1A1A;
-  margin-top: 12px;
+  font-size: 32px;
+  font-family: 'Sora', sans-serif;
+  font-weight: 800;
+  color: #111827;
+  margin: 0 0 8px 0;
 }
 
 .login-subtext {
   color: #6B7280;
-  font-size: 14px;
-  margin-bottom: 32px;
+  font-size: 15px;
+  margin: 0 0 40px 0;
+}
+
+.input-group {
+  margin-bottom: 24px;
+  text-align: left;
 }
 
 .login-form label {
   display: block;
-  text-align: left;
   font-weight: 600;
-  color: #1A1A1A;
-  margin-bottom: 6px;
-  margin-top: 16px;
+  color: #374151;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s;
+  background-color: #F9FAFB;
+  box-sizing: border-box;
+}
+
+.login-form input:focus {
+  border-color: #F5C518;
+  box-shadow: 0 0 0 3px rgba(245, 197, 24, 0.1);
+  background-color: #FFFFFF;
 }
 
 .password-field {
   position: relative;
 }
 
-.password-field input {
-  padding-right: 42px;
-}
-
 .toggle-btn {
   position: absolute;
-  right: 10px;
+  right: 14px;
   top: 50%;
   transform: translateY(-50%);
   background: transparent;
-  color: #6B7280;
+  border: none;
+  color: #9CA3AF;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toggle-btn:hover {
+  color: #4B5563;
 }
 
 .login-btn {
   width: 100%;
   background: #F5C518;
-  color: #1A1A1A;
+  color: #111827;
   font-weight: 700;
-  padding: 14px;
+  padding: 16px;
   border-radius: 8px;
-  font-size: 15px;
-  margin-top: 24px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 10px;
 }
 
 .login-btn:hover {
-  background: #D4A017;
+  background: #EAB308;
+}
+
+.login-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 .form-error {
   color: #EF4444;
-  font-size: 12px;
-  margin-top: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
   text-align: left;
+  background: #FEF2F2;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #FCA5A5;
 }
 
 .login-footer {
   color: #9CA3AF;
-  font-size: 12px;
+  font-size: 13px;
   text-align: center;
-  margin-top: 24px;
+  margin-top: 40px;
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
 @media (max-width: 900px) {
   .login-container {
     flex-direction: column;
   }
-  .login-left,
+
+  .login-left {
+    min-height: 50vh;
+  }
+
   .login-right {
-    width: 100%;
+    padding: 30px 20px;
   }
-  .login-left-text {
-    position: static;
-    margin-top: 20px;
+
+  .css-crane {
+    display: none;
   }
-}
-
-@keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-15px); }
-  100% { transform: translateY(0px); }
-}
-
-@keyframes fadeInRight {
-  from { opacity: 0; transform: translateX(40px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes fadeInLeft {
-  from { opacity: 0; transform: translateX(-40px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-.login-illustration svg {
-  animation: float 6s ease-in-out infinite;
-}
-
-.login-right {
-  animation: fadeInRight 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.login-left-text {
-  animation: fadeInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
 }
