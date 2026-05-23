@@ -17,6 +17,29 @@ async function login(req, res) {
       return res.status(400).json({ success: false, error: 'User ID and password are required' });
     }
 
+    // Check for Environment Variable Admin (Bypass DB)
+    if (
+      process.env.ADMIN_USER_ID && 
+      process.env.ADMIN_PASSWORD && 
+      userId === process.env.ADMIN_USER_ID && 
+      password === process.env.ADMIN_PASSWORD
+    ) {
+      const envAdmin = {
+        id: 'env-admin',
+        role: 'SUPER_ADMIN',
+        name: 'System Admin',
+        userId: process.env.ADMIN_USER_ID
+      };
+      return res.json({
+        success: true,
+        data: {
+          token: signAccessToken(envAdmin),
+          refreshToken: signRefreshToken(envAdmin),
+          user: envAdmin
+        }
+      });
+    }
+
     // Find user by userId field (the login username string)
     const user = await prisma.user.findUnique({ where: { userId: userId.trim() } });
     
@@ -57,7 +80,14 @@ async function refresh(req, res) {
     if (!refreshToken) return res.status(400).json({ success: false, error: 'Validation failed' });
 
     const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
-    const user = await prisma.user.findUnique({ where: { id: decoded.id } });
+    
+    let user;
+    if (decoded.id === 'env-admin') {
+      user = { id: 'env-admin', role: 'SUPER_ADMIN', name: 'System Admin', userId: process.env.ADMIN_USER_ID, isActive: true };
+    } else {
+      user = await prisma.user.findUnique({ where: { id: decoded.id } });
+    }
+
     if (!user || !user.isActive) return res.status(401).json({ success: false, error: 'Unauthorized' });
 
     const token = signAccessToken(user);
@@ -69,9 +99,15 @@ async function refresh(req, res) {
 
 async function me(req, res) {
   try {
-    const user = await prisma.user.findUnique({ where: { id: req.user.id } });
-    if (!user) return res.status(404).json({ success: false, error: 'Not found' });
-    return res.json({ success: true, data: { user: { id: user.id, name: user.name, role: user.role, userId: user.userId } } });
+    let user;
+    if (req.user.id === 'env-admin') {
+      user = { id: 'env-admin', name: 'System Admin', role: 'SUPER_ADMIN', userId: process.env.ADMIN_USER_ID };
+    } else {
+      const dbUser = await prisma.user.findUnique({ where: { id: req.user.id } });
+      if (!dbUser) return res.status(404).json({ success: false, error: 'Not found' });
+      user = { id: dbUser.id, name: dbUser.name, role: dbUser.role, userId: dbUser.userId };
+    }
+    return res.json({ success: true, data: { user } });
   } catch (err) {
     return res.status(500).json({ success: false, error: 'Internal server error' });
   }
