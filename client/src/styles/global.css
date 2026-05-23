@@ -50,7 +50,12 @@ button {
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
+  padding: 10px 16px;
+  min-height: 44px; /* Better touch target for mobile */
   transition: background 0.2s, opacity 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .primary {
@@ -71,6 +76,7 @@ input, select, textarea {
   width: 100%;
   outline: none;
   transition: border-color 0.2s;
+  min-height: 44px; /* Better touch target */
 }
 
 input:focus, select:focus, textarea:focus {
@@ -78,7 +84,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 .loading-screen {
-  padding: 60px;
+  padding: 60px 20px;
   text-align: center;
   color: var(--text-secondary);
 }
@@ -86,13 +92,13 @@ input:focus, select:focus, textarea:focus {
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 16px;
 }
 
 .form-grid textarea {
   grid-column: span 2;
-  min-height: 90px;
+  min-height: 100px;
 }
 
 .error-text {
@@ -138,5 +144,25 @@ input:focus, select:focus, textarea:focus {
 @media (max-width: 768px) {
   .page-shell {
     flex-direction: column;
+  }
+  
+  .page-content {
+    padding: 16px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-grid textarea {
+    grid-column: span 1;
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+  
+  .kpi-grid {
+    grid-template-columns: 1fr;
   }
 }

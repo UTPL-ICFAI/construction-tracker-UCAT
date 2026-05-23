@@ -28,12 +28,17 @@ async function uploadImages(req, res) {
 
     const records = [];
     for (const file of req.files) {
-      const fileUrl = `${process.env.SERVER_URL || `http://localhost:${process.env.PORT || 5000}`}/uploads/${file.filename}`;
+      // Upload to cloudinary
+      const result = await cloudinary.uploader.upload(file.path, { folder: 'ucat_images' });
+      
+      // Delete local file
+      fs.unlinkSync(file.path);
+
       const image = await prisma.siteImage.create({
         data: {
           projectId,
           uploadedById: req.user.id,
-          imageUrl: fileUrl,
+          imageUrl: result.secure_url,
           caption: caption || null
         }
       });

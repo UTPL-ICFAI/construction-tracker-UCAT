@@ -6,7 +6,7 @@ import api from '../../api/axiosInstance';
 import '../../styles/DashboardLayout.css';
 
 function DashboardLayout({ title, children }) {
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(window.innerWidth <= 768);
   const [notifOpen, setNotifOpen] = useState(false);
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -125,6 +125,9 @@ function DashboardLayout({ title, children }) {
 
   return (
     <div className={`page-shell${collapsed ? ' collapsed' : ''}`}>
+      {/* MOBILE OVERLAY */}
+      <div className={`sidebar-overlay${!collapsed ? ' active' : ''}`} onClick={() => setCollapsed(true)} />
+      
       {/* SIDEBAR */}
       <aside className="sidebar">
         <div className="sidebar-logo">

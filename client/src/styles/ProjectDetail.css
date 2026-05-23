@@ -82,3 +82,30 @@
   gap: 8px;
   margin-top: 8px;
 }
+
+@media (max-width: 768px) {
+  .project-header {
+    flex-direction: column;
+  }
+  .project-header-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .task-grid {
+    grid-template-columns: 1fr;
+  }
+  .team-list {
+    grid-template-columns: 1fr;
+  }
+  .tab-bar {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+  .chat-panel {
+    height: 350px;
+  }
+  .chat-input {
+    flex-direction: column;
+  }
+}

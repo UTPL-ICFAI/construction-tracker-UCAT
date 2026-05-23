@@ -2,7 +2,8 @@
   background: var(--white);
   border-radius: var(--radius);
   box-shadow: var(--card-shadow);
-  overflow: hidden;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .data-table table {
@@ -31,4 +32,19 @@
   text-align: center;
   padding: 24px;
   color: var(--text-muted);
+}
+
+.table-responsive-wrapper {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .data-table th,
+  .data-table td {
+    padding: 10px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
 }

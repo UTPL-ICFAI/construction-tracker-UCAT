@@ -495,14 +495,39 @@ body {
   }
 
   .login-left {
-    min-height: 50vh;
+    min-height: 40vh;
+  }
+  
+  .login-left-text h1 {
+    font-size: 42px;
+  }
+  
+  .login-left-text {
+    left: 30px;
+    bottom: 30px;
   }
 
   .login-right {
     padding: 30px 20px;
   }
 
-  .css-crane {
+  .css-crane, .floating-widget, .css-worker {
     display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-left {
+    display: none; /* Hide entirely on very small screens to focus on form */
+  }
+  
+  .login-right {
+    flex: 1;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  
+  .login-form h2 {
+    font-size: 26px;
   }
 }

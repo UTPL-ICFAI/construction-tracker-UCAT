@@ -618,6 +618,19 @@
 .back-btn:hover { background: var(--yellow-light); }
 
 /* ====== RESPONSIVE ====== */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 150;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;
@@ -625,17 +638,39 @@
     top: 0;
     bottom: 0;
     z-index: 200;
+    transform: translateX(0);
+    transition: transform 0.3s ease;
   }
 
   .page-shell.collapsed .sidebar {
-    width: 0;
-    min-width: 0;
+    transform: translateX(-100%);
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
   }
 
   .page-shell.collapsed .content-area {
     margin-left: 0;
   }
+  
+  .sidebar-overlay.active {
+    display: block;
+    opacity: 1;
+  }
 
   .chat-sidebar { display: none; }
   .notif-dropdown { width: 300px; right: -60px; }
+  
+  /* Mobile Topbar Adjustments */
+  .topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+  
+  .topbar-title {
+    font-size: 14px;
+  }
+  
+  .topbar-right {
+    gap: 8px;
+  }
 }

@@ -1,0 +1,13 @@
+start local database :
+# Ubuntu/Debian
+sudo service postgresql start
+
+server -
+
+cd server
+npm run dev
+
+
+client - 
+
+npm --prefix /home/soni-lap/Desktop/Construction-Tracker-UCAT/client start

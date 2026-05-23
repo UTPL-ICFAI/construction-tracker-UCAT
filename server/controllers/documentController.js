@@ -27,14 +27,22 @@ async function uploadDocument(req, res) {
       return res.status(400).json({ success: false, error: 'Validation failed' });
     }
 
-    const fileUrl = `${process.env.SERVER_URL || `http://localhost:${process.env.PORT || 5000}`}/uploads/${req.file.filename}`;
+    // Upload to cloudinary
+    // Use resource_type: 'raw' or 'auto' for PDFs and documents
+    const result = await cloudinary.uploader.upload(req.file.path, { 
+      folder: 'ucat_documents',
+      resource_type: 'auto' 
+    });
+
+    // Delete local file
+    fs.unlinkSync(req.file.path);
 
     const document = await prisma.document.create({
       data: {
         projectId,
         uploadedById: req.user.id,
         fileName: req.file.originalname,
-        fileUrl: fileUrl,
+        fileUrl: result.secure_url,
         fileType: req.file.mimetype,
         category: category || 'OTHER'
       }
