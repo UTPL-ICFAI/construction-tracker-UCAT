@@ -18,11 +18,14 @@ async function login(req, res) {
     }
 
     // Check for Environment Variable Admin (Bypass DB)
+    const adminId = process.env.ADMIN_USER_ID ? process.env.ADMIN_USER_ID.trim() : null;
+    const adminPass = process.env.ADMIN_PASSWORD;
+
     if (
-      process.env.ADMIN_USER_ID && 
-      process.env.ADMIN_PASSWORD && 
-      userId === process.env.ADMIN_USER_ID && 
-      password === process.env.ADMIN_PASSWORD
+      adminId && 
+      adminPass && 
+      userId.trim() === adminId && 
+      password === adminPass
     ) {
       const envAdmin = {
         id: 'env-admin',

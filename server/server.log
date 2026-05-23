@@ -1,0 +1,20 @@
+UCAT server running on port 5000
+Login error: PrismaClientInitializationError: 
+Invalid `prisma.user.findUnique()` invocation in
+/home/soni-lap/Desktop/Construction-Tracker-UCAT/server/controllers/authController.js:44:36
+
+  41 }
+  42 
+  43 // Find user by userId field (the login username string)
+→ 44 const user = await prisma.user.findUnique(
+Can't reach database server at `localhost:5432`
+
+Please make sure your database server is running at `localhost:5432`.
+    at $n.handleRequestError (/home/soni-lap/Desktop/Construction-Tracker-UCAT/server/node_modules/@prisma/client/runtime/library.js:121:7615)
+    at $n.handleAndLogRequestError (/home/soni-lap/Desktop/Construction-Tracker-UCAT/server/node_modules/@prisma/client/runtime/library.js:121:6623)
+    at $n.request (/home/soni-lap/Desktop/Construction-Tracker-UCAT/server/node_modules/@prisma/client/runtime/library.js:121:6307)
+    at async l (/home/soni-lap/Desktop/Construction-Tracker-UCAT/server/node_modules/@prisma/client/runtime/library.js:130:9633)
+    at async login (/home/soni-lap/Desktop/Construction-Tracker-UCAT/server/controllers/authController.js:44:18) {
+  clientVersion: '5.22.0',
+  errorCode: undefined
+}
