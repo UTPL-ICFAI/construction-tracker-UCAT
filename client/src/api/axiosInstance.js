@@ -14,7 +14,9 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
-    if (error.response?.status === 401) {
+    const originalRequest = error.config;
+    if (error.response?.status === 401 && !originalRequest._retry) {
+      originalRequest._retry = true;
       try {
         const refreshToken = localStorage.getItem('ucat_refresh_token');
         const { data } = await axios.post(
@@ -22,8 +24,8 @@ api.interceptors.response.use(
           { refreshToken }
         );
         localStorage.setItem('ucat_token', data.data.token);
-        error.config.headers.Authorization = `Bearer ${data.data.token}`;
-        return api.request(error.config);
+        originalRequest.headers.Authorization = `Bearer ${data.data.token}`;
+        return api.request(originalRequest);
       } catch {
         localStorage.clear();
         window.location.href = '/login';
