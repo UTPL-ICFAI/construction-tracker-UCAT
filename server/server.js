@@ -10,7 +10,7 @@ const app = express();
 const server = http.createServer(app);
 
 const io = require('socket.io')(server, {
-  cors: { origin: process.env.CLIENT_URL, credentials: true }
+  cors: { origin: process.env.CLIENT_URL, credentials: false }
 });
 
 io.use((socket, next) => {
