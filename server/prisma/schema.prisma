@@ -246,6 +246,8 @@ model Message {
 
   chatRoom ChatRoom @relation(fields: [chatRoomId], references: [id], onDelete: Cascade)
   sender   User     @relation(fields: [senderId], references: [id])
+
+  @@index([chatRoomId, sentAt])
 }
 
 model LaborCount {

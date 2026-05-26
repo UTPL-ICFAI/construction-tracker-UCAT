@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useRef } from 'react';
 import { useParams } from 'react-router-dom';
 import api from '../../api/axiosInstance';
 import apiCall from '../../utils/apiCall';
@@ -52,6 +52,17 @@ function PMProjectDetail() {
   const [budgetForm, setBudgetForm] = useState({ amount: '', description: '', date: '' });
   const [previewFile, setPreviewFile] = useState(null);
   const [previewModal, setPreviewModal] = useState(false);
+  const messagesEndRef = useRef(null);
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    if (tab === 'Chat') {
+      scrollToBottom();
+    }
+  }, [messages, tab]);
 
   useEffect(() => {
     apiCall(() => api.get(`/projects/${projectId}`), setLoading, setError).then((res) => {
@@ -92,7 +103,13 @@ function PMProjectDetail() {
     socket.emit('join_room', { projectId });
 
     socket.on('new_message', (message) => {
-      setMessages((prev) => [...prev, message]);
+      // Prevent duplicating our own optimistic messages by checking ID
+      setMessages((prev) => {
+        if (prev.find(m => m.id === message.id || (m.content === message.content && m.senderId === message.senderId && m.id.startsWith('temp-')))) {
+          return prev.map(m => m.id.startsWith('temp-') && m.content === message.content ? message : m);
+        }
+        return [...prev, message];
+      });
     });
 
     return () => {
@@ -164,8 +181,25 @@ function PMProjectDetail() {
 
   const sendMessage = async () => {
     if (!messageInput.trim() || !chatRoomId) return;
-    await api.post(`/chat/${chatRoomId}/messages`, { content: messageInput });
+    
+    // Optimistic UI update
+    const tempMessage = {
+      id: `temp-${Date.now()}`,
+      content: messageInput,
+      senderId: user?.id,
+      sender: user,
+      sentAt: new Date().toISOString()
+    };
+    
+    setMessages(prev => [...prev, tempMessage]);
     setMessageInput('');
+    
+    try {
+      await api.post(`/chat/${chatRoomId}/messages`, { content: tempMessage.content });
+    } catch (err) {
+      // Revert if failed
+      setMessages(prev => prev.filter(m => m.id !== tempMessage.id));
+    }
   };
 
   const updateIssueStatus = async (id, status) => {
@@ -193,7 +227,7 @@ function PMProjectDetail() {
       )}
       <div className="tab-bar">
         {tabs.map((t) => (
-          <button key={t} className={tab === t ? 'active' : ''} onClick={() => setTab(t)}>{t}</button>
+          <button key={t} className={`tab-btn ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>{t}</button>
         ))}
       </div>
 
@@ -297,9 +331,15 @@ function PMProjectDetail() {
             {messages.map((message) => (
               <ChatBubble key={message.id} message={message} isOwn={message.senderId === user?.id} />
             ))}
+            <div ref={messagesEndRef} />
           </div>
           <div className="chat-input">
-            <input value={messageInput} onChange={(e) => setMessageInput(e.target.value)} placeholder="Type a message" />
+            <input 
+              value={messageInput} 
+              onChange={(e) => setMessageInput(e.target.value)} 
+              onKeyPress={(e) => e.key === 'Enter' && sendMessage()}
+              placeholder="Type a message" 
+            />
             <button className="primary" onClick={sendMessage}>Send</button>
           </div>
         </div>

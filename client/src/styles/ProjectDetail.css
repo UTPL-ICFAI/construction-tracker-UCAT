@@ -101,11 +101,19 @@
   .tab-bar {
     overflow-x: auto;
     padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+  }
+  .tab-bar::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
   }
   .chat-panel {
-    height: 350px;
+    height: calc(100vh - 180px); /* Full height on mobile */
   }
   .chat-input {
     flex-direction: column;
+  }
+  .chat-input button {
+    width: 100%;
   }
 }

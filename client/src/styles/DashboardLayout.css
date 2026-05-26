@@ -673,4 +673,15 @@
   .topbar-right {
     gap: 8px;
   }
+
+  /* Mobile Content Adjustments */
+  .page-content {
+    padding: 16px;
+    padding-bottom: 80px; /* Leave space at bottom for touch */
+  }
+
+  /* Enhance Touch Targets */
+  input, select, textarea, button {
+    min-height: 44px;
+  }
 }
