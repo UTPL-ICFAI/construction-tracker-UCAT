@@ -29,10 +29,15 @@ async function uploadImages(req, res) {
     const records = [];
     for (const file of req.files) {
       // Upload to cloudinary
-      const result = await cloudinary.uploader.upload(file.path, { folder: 'ucat_images' });
-      
-      // Delete local file
-      fs.unlinkSync(file.path);
+      let result;
+      try {
+        result = await cloudinary.uploader.upload(file.path, { folder: 'ucat_images' });
+      } finally {
+        // Always delete local file
+        if (fs.existsSync(file.path)) {
+          fs.unlinkSync(file.path);
+        }
+      }
 
       const image = await prisma.siteImage.create({
         data: {

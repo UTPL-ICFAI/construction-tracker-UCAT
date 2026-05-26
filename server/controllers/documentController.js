@@ -29,13 +29,18 @@ async function uploadDocument(req, res) {
 
     // Upload to cloudinary
     // Use resource_type: 'raw' or 'auto' for PDFs and documents
-    const result = await cloudinary.uploader.upload(req.file.path, { 
-      folder: 'ucat_documents',
-      resource_type: 'auto' 
-    });
-
-    // Delete local file
-    fs.unlinkSync(req.file.path);
+    let result;
+    try {
+      result = await cloudinary.uploader.upload(req.file.path, { 
+        folder: 'ucat_documents',
+        resource_type: 'auto' 
+      });
+    } finally {
+      // Always delete local file
+      if (fs.existsSync(req.file.path)) {
+        fs.unlinkSync(req.file.path);
+      }
+    }
 
     const document = await prisma.document.create({
       data: {
