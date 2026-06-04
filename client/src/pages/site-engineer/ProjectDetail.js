@@ -115,6 +115,16 @@ function SEProjectDetail() {
     setTasks(res.data.data.tasks || []);
   };
 
+  const submitAnswer = async (questionId, answer) => {
+    try {
+      await api.patch(`/tasks/questions/${questionId}`, { answer });
+      const res = await api.get('/tasks', { params: { projectId } });
+      setTasks(res.data.data.tasks || []);
+    } catch (err) {
+      setError('Failed to submit answer');
+    }
+  };
+
   const uploadDocuments = async () => {
     if (!docFiles.length) return;
     const formData = new FormData();
@@ -201,7 +211,7 @@ function SEProjectDetail() {
       {tab === 'My Tasks' && (
         <div className="task-grid">
           {tasks.map((task) => (
-            <TaskCard key={task.id} task={task} userRole="SITE_ENGINEER" onUpdate={setUpdateTask} />
+            <TaskCard key={task.id} task={task} userRole="SITE_ENGINEER" onUpdate={setUpdateTask} onAnswerQuestion={submitAnswer} />
           ))}
         </div>
       )}

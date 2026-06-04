@@ -111,6 +111,7 @@ model Task {
   createdBy  User         @relation("CreatedBy", fields: [createdById], references: [id])
   budgetPlan BudgetEntry? @relation("TaskBudgetPlan", fields: [budgetPlanId], references: [id])
   taskUpdates TaskUpdate[]
+  questions   TaskQuestion[]
 }
 
 enum TaskStatus {
@@ -119,6 +120,17 @@ enum TaskStatus {
   COMPLETED
   OVERDUE
   CARRIED_FORWARD
+}
+
+model TaskQuestion {
+  id        String   @id @default(cuid())
+  taskId    String
+  question  String
+  answer    String?
+  status    String   @default("PENDING") // PENDING, ANSWERED
+  createdAt DateTime @default(now())
+
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
 }
 
 model TaskUpdate {

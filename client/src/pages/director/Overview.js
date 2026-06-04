@@ -54,8 +54,8 @@ function DirectorOverview() {
         <div className="kpi-grid">
           <KPICard icon={<FaProjectDiagram />} label="Active Projects" value={kpi.totalActiveProjects} />
           <KPICard icon={<FaUsers />} label="Engineers On Ground" value={kpi.engineersOnGround} />
-          <KPICard icon={<FaRupeeSign />} label="Allocated Budget" value={`${kpi.totalAllocatedBudget} Cr`} />
-          <KPICard icon={<FaRupeeSign />} label="Used This Month" value={`${kpi.totalBudgetUsedThisMonth} Cr`} />
+          <KPICard icon={<FaRupeeSign />} label="Planned Financial Progress" value={`${kpi.totalAllocatedBudget} Cr`} />
+          <KPICard icon={<FaRupeeSign />} label="Financial Progress Achieved This Month" value={`${kpi.totalBudgetUsedThisMonth} Cr`} />
         </div>
       )}
 
@@ -66,8 +66,8 @@ function DirectorOverview() {
             <span>{new Date(`${month}-01`).toLocaleString('en-US', { month: 'short', year: 'numeric' })}</span>
             <button onClick={() => changeMonth(1)}>▶</button>
           </div>
-          <div className="finance-card">Budget Planned This Month: {finance.planned} Cr</div>
-          <div className="finance-card">Budget Used This Month: {finance.used} Cr</div>
+          <div className="finance-card">Planned Financial Progress This Month: {finance.planned} Cr</div>
+          <div className="finance-card">Financial Progress Achieved This Month: {finance.used} Cr</div>
           <div className={`finance-card ${finance.balance < 0 ? 'danger' : ''}`}>Balance Remaining: {finance.balance} Cr</div>
         </div>
       )}

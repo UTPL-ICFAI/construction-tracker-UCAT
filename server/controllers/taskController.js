@@ -21,7 +21,7 @@ async function listTasks(req, res) {
 
     const tasks = await prisma.task.findMany({
       where,
-      include: { assignedTo: true, createdBy: true }
+      include: { assignedTo: true, createdBy: true, questions: true }
     });
     return res.json({ success: true, data: { tasks } });
   } catch (err) {
@@ -41,7 +41,8 @@ async function createTask(req, res) {
       ratePerUnit,
       dueDate,
       notes,
-      budgetPlanId
+      budgetPlanId,
+      questions
     } = req.body;
 
     if (!projectId || !assignedToId || !title || !unit || !targetValue || !ratePerUnit || !dueDate) {
@@ -66,8 +67,12 @@ async function createTask(req, res) {
         dueDate: new Date(dueDate),
         notes,
         budgetPlanId: budgetPlanId ? budgetPlanId : null,
-        status: 'PENDING'
-      }
+        status: 'PENDING',
+        questions: questions && questions.length > 0 ? {
+          create: questions.map(q => ({ question: q }))
+        } : undefined
+      },
+      include: { questions: true }
     });
 
     const notification = await prisma.notification.create({
@@ -92,7 +97,7 @@ async function getTask(req, res) {
   try {
     const task = await prisma.task.findUnique({
       where: { id: req.params.id },
-      include: { assignedTo: true, createdBy: true }
+      include: { assignedTo: true, createdBy: true, questions: true }
     });
     if (!task) return res.status(404).json({ success: false, error: 'Not found' });
     return res.json({ success: true, data: { task } });
@@ -202,6 +207,31 @@ async function taskHistory(req, res) {
   }
 }
 
+async function answerTaskQuestion(req, res) {
+  try {
+    const { id } = req.params; // this is the question ID
+    const { answer } = req.body;
+    const userId = req.user.id;
+
+    const question = await prisma.taskQuestion.findUnique({
+      where: { id },
+      include: { task: true }
+    });
+
+    if (!question) return res.status(404).json({ success: false, error: 'Question not found' });
+    if (question.task.assignedToId !== userId) return res.status(403).json({ success: false, error: 'Not your task' });
+
+    const updatedQuestion = await prisma.taskQuestion.update({
+      where: { id },
+      data: { answer, status: 'ANSWERED' }
+    });
+
+    return res.json({ success: true, data: { question: updatedQuestion } });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: 'Internal server error' });
+  }
+}
+
 module.exports = {
   listTasks,
   createTask,
@@ -209,5 +239,6 @@ module.exports = {
   updateTask,
   deleteTask,
   updateTaskProgress,
-  taskHistory
+  taskHistory,
+  answerTaskQuestion
 };

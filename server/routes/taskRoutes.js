@@ -9,7 +9,8 @@ const {
   updateTask,
   deleteTask,
   updateTaskProgress,
-  taskHistory
+  taskHistory,
+  answerTaskQuestion
 } = require('../controllers/taskController');
 
 router.get('/', auth, listTasks);
@@ -19,5 +20,6 @@ router.patch('/:id', auth, requireRole('PROJECT_MANAGER'), updateTask);
 router.delete('/:id', auth, requireRole('PROJECT_MANAGER'), deleteTask);
 router.post('/:id/update', auth, requireRole('SITE_ENGINEER'), updateTaskProgress);
 router.get('/:id/history', auth, taskHistory);
+router.patch('/questions/:id', auth, requireRole('SITE_ENGINEER'), answerTaskQuestion);
 
 module.exports = router;

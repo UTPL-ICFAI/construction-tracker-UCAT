@@ -45,7 +45,8 @@ function PMProjectDetail() {
     ratePerUnit: '',
     dueDate: '',
     notes: '',
-    budgetPlanId: ''
+    budgetPlanId: '',
+    questions: []
   });
   const [budgetPlans, setBudgetPlans] = useState([]);
   const [budgetModal, setBudgetModal] = useState(false);
@@ -155,7 +156,7 @@ function PMProjectDetail() {
     const res = await apiCall(() => api.post('/tasks', payload), setLoading, setError);
     if (res?.success) {
       setTaskModal(false);
-      setTaskForm({ title: '', description: '', assignedToId: '', unit: '', targetValue: '', ratePerUnit: '', dueDate: '', notes: '', budgetPlanId: '' });
+      setTaskForm({ title: '', description: '', assignedToId: '', unit: '', targetValue: '', ratePerUnit: '', dueDate: '', notes: '', budgetPlanId: '', questions: [] });
       const updated = await api.get('/tasks', { params: { projectId } });
       setTasks(updated.data.data.tasks || []);
     }
@@ -234,8 +235,8 @@ function PMProjectDetail() {
       {tab === 'Overview' && kpi && (
         <div>
           <div className="kpi-grid">
-            <KPICard icon={<FaRupeeSign />} label="Allocated Budget" value={`${kpi.allocatedBudget} Cr`} />
-            <KPICard icon={<FaRupeeSign />} label="Spent Budget" value={`${kpi.spentBudget} Cr`} />
+            <KPICard icon={<FaRupeeSign />} label="Planned Financial Progress" value={`${kpi.allocatedBudget} Cr`} />
+            <KPICard icon={<FaRupeeSign />} label="Financial Progress Achieved" value={`${kpi.spentBudget} Cr`} />
             <KPICard icon={<FaRupeeSign />} label="Balance" value={`${kpi.balance} Cr`} />
             <KPICard icon={<FaTasks />} label="Total Tasks" value={kpi.totalTasks} />
             <KPICard icon={<FaTasks />} label="Completed Tasks" value={kpi.completedTasks} />
@@ -408,6 +409,37 @@ function PMProjectDetail() {
           <input type="date" value={taskForm.dueDate} onChange={(e) => setTaskForm({ ...taskForm, dueDate: e.target.value })} />
           <textarea placeholder="Description" value={taskForm.description} onChange={(e) => setTaskForm({ ...taskForm, description: e.target.value })} />
           <textarea placeholder="Notes" value={taskForm.notes} onChange={(e) => setTaskForm({ ...taskForm, notes: e.target.value })} />
+        </div>
+        <div className="task-questions-input" style={{ marginTop: 16 }}>
+          <h5 style={{ marginBottom: 8 }}>Questions for Site Engineer (Optional)</h5>
+          {taskForm.questions.map((q, idx) => (
+            <div key={idx} style={{ display: 'flex', gap: '8px', marginBottom: '8px' }}>
+              <input 
+                placeholder={`Question ${idx + 1}`} 
+                value={q} 
+                onChange={(e) => {
+                  const nq = [...taskForm.questions];
+                  nq[idx] = e.target.value;
+                  setTaskForm({ ...taskForm, questions: nq });
+                }} 
+              />
+              <button 
+                style={{ padding: '0 12px', background: 'var(--red)', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+                onClick={() => {
+                  const nq = taskForm.questions.filter((_, i) => i !== idx);
+                  setTaskForm({ ...taskForm, questions: nq });
+                }}
+              >
+                X
+              </button>
+            </div>
+          ))}
+          <button 
+            style={{ background: '#eee', border: 'none', padding: '6px 12px', borderRadius: '4px', cursor: 'pointer', fontSize: 12 }}
+            onClick={() => setTaskForm({ ...taskForm, questions: [...taskForm.questions, ''] })}
+          >
+            + Add Question
+          </button>
         </div>
         <div className="muted" style={{ marginTop: 12 }}>
           <strong>Task Budget:</strong> {(parseFloat(taskForm.targetValue || 0) * parseFloat(taskForm.ratePerUnit || 0)).toFixed(2)} Cr<br/>

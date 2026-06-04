@@ -57,8 +57,8 @@ function SuperAdminOverview() {
         <div className="kpi-grid">
           <KPICard icon={<FaProjectDiagram />} label="Total Projects" value={kpi.totalProjects} subtext={`Active ${kpi.activeProjects} / Completed ${kpi.completedProjects}`} />
           <KPICard icon={<FaUsers />} label="Total Users" value={kpi.usersByRole.reduce((s, r) => s + r._count.role, 0)} />
-          <KPICard icon={<FaRupeeSign />} label="Allocated Budget" value={`${kpi.totalAllocatedBudget} Cr`} />
-          <KPICard icon={<FaRupeeSign />} label="Spent Budget" value={`${kpi.totalSpentBudget} Cr`} />
+          <KPICard icon={<FaRupeeSign />} label="Planned Financial Progress" value={`${kpi.totalAllocatedBudget} Cr`} />
+          <KPICard icon={<FaRupeeSign />} label="Financial Progress Achieved" value={`${kpi.totalSpentBudget} Cr`} />
           <KPICard icon={<FaExclamationTriangle />} label="Open Issues" value={kpi.openIssues} />
           <KPICard icon={<FaTasks />} label="Overdue Tasks" value={kpi.overdueTasks} />
         </div>
@@ -66,25 +66,15 @@ function SuperAdminOverview() {
       {error && <div className="error-text">{error}</div>}
 
       <div className="chart-grid">
-        <div className="chart-card">
-          <h3>Project Budget</h3>
+        <div className="chart-card" style={{ gridColumn: 'span 2' }}>
+          <h3>Planned Financial Progress Vs Financial Progress Achieved for all projects</h3>
           <Bar
             data={{
               labels: budgetChart.labels,
               datasets: [
-                { label: 'Allocated', data: budgetChart.allocated, backgroundColor: '#F5C518' },
-                { label: 'Spent', data: budgetChart.spent, backgroundColor: '#D4A017' }
+                { label: 'Planned Financial Progress', data: budgetChart.allocated, backgroundColor: '#F5C518' },
+                { label: 'Financial Progress Achieved', data: budgetChart.spent, backgroundColor: '#D4A017' }
               ]
-            }}
-            options={{ responsive: true, plugins: { legend: { position: 'bottom' } } }}
-          />
-        </div>
-        <div className="chart-card">
-          <h3>Users by Role</h3>
-          <Doughnut
-            data={{
-              labels: roleChart.labels,
-              datasets: [{ data: roleChart.values, backgroundColor: ['#F5C518', '#3B82F6', '#22C55E', '#EF4444'] }]
             }}
             options={{ responsive: true, plugins: { legend: { position: 'bottom' } } }}
           />

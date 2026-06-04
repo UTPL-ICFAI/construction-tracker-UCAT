@@ -47,3 +47,54 @@
   background: var(--yellow-primary);
   padding: 8px 12px;
 }
+
+.task-questions {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+}
+
+.task-questions h5 {
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.question-item {
+  background: rgba(0,0,0,0.03);
+  padding: 8px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.question-text {
+  margin-bottom: 4px;
+}
+
+.answer-text {
+  color: var(--text-secondary);
+}
+
+.answer-input-row {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.answer-input-row input {
+  flex: 1;
+  padding: 6px 8px;
+  font-size: 12px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.answer-input-row button {
+  background: var(--primary);
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
