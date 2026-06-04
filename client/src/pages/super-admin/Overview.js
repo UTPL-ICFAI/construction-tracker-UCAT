@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Bar, Doughnut } from 'react-chartjs-2';
-import { Chart as ChartJS, BarElement, CategoryScale, LinearScale, ArcElement, Tooltip, Legend } from 'chart.js';
+import { Bar } from 'react-chartjs-2';
+import { Chart as ChartJS, BarElement, CategoryScale, LinearScale, Tooltip, Legend } from 'chart.js';
 import { FaProjectDiagram, FaUsers, FaRupeeSign, FaExclamationTriangle, FaTasks } from 'react-icons/fa';
 import api from '../../api/axiosInstance';
 import apiCall from '../../utils/apiCall';
@@ -9,24 +9,18 @@ import KPICard from '../../components/shared/KPICard';
 import Skeleton from '../../components/shared/Skeleton';
 import '../../styles/Overview.css';
 
-ChartJS.register(BarElement, CategoryScale, LinearScale, ArcElement, Tooltip, Legend);
+ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
 function SuperAdminOverview() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [kpi, setKpi] = useState(null);
   const [budgetChart, setBudgetChart] = useState({ labels: [], allocated: [], spent: [] });
-  const [roleChart, setRoleChart] = useState({ labels: [], values: [] });
 
   useEffect(() => {
     apiCall(() => api.get('/dashboard/super-admin/kpi'), setLoading, setError).then((res) => {
       if (res?.data) {
         setKpi(res.data);
-        const roles = res.data.usersByRole || [];
-        setRoleChart({
-          labels: roles.map((r) => r.role),
-          values: roles.map((r) => r._count.role)
-        });
       }
     });
 
