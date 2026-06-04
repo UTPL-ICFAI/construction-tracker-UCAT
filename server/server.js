@@ -10,7 +10,12 @@ const app = express();
 const server = http.createServer(app);
 
 const io = require('socket.io')(server, {
-  cors: { origin: process.env.CLIENT_URL, credentials: false }
+  cors: {
+    origin: function (origin, callback) {
+      callback(null, true);
+    },
+    credentials: false
+  }
 });
 
 io.use((socket, next) => {
@@ -71,7 +76,12 @@ io.on('connection', (socket) => {
   });
 });
 
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use(cors({
+  origin: function (origin, callback) {
+    callback(null, true);
+  },
+  credentials: true
+}));
 app.use('/uploads', express.static(require('path').join(__dirname, 'uploads')));
 app.use(express.json());
 app.use((req, res, next) => {
